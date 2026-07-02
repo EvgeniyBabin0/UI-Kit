@@ -1,4 +1,5 @@
 node_modules/
+.claude/
 .sass-cache/
 *.css.map
 .DS_Store
