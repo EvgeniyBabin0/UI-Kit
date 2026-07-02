@@ -1,0 +1,24 @@
+// ============================================================
+// MAIN — точка сборки UI Kit
+// Порядок: переменные → миксины → база → layout → компоненты
+// ============================================================
+
+// 1. Абстракции (переменные и миксины) — не выводят CSS
+@import "abstracts/variables";
+@import "abstracts/mixins";
+
+// 2. Базовые стили (reset / normalize / типографика)
+@import "base/reset";
+@import "base/base";
+
+// 3. Раскладка (Flexbox-контейнеры и Grid-сетки)
+@import "layout/container";
+@import "layout/grid";
+
+// 4. Компоненты UI Kit
+@import "components/button";
+@import "components/input";
+@import "components/dropdown";
+@import "components/choice";
+@import "components/card";
+@import "components/navbar";

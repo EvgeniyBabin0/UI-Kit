@@ -1,0 +1,37 @@
+// ============================================================
+// КОНТЕЙНЕР — центральное выравнивание контента (Flexbox)
+// ============================================================
+
+.container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin-inline: auto;
+  padding-inline: $spacing-md;
+
+  // Модификатор: вертикальное центрирование контента по центру
+  &--center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  // Модификатор: узкий контейнер (для форм/статей)
+  &--narrow {
+    max-width: 640px;
+  }
+}
+
+// Горизонтальный стек с отступами (Flexbox)
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-md;
+
+  &--column {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

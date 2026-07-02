@@ -1,0 +1,122 @@
+// ============================================================
+// NAVBAR — адаптивное навигационное меню (БЭМ)
+// Десктоп: горизонтальное. Мобильные: гамбургер-меню.
+// ============================================================
+
+.navbar {
+  background-color: $color-white;
+  border-bottom: 1px solid $color-border;
+  box-shadow: $shadow-sm;
+
+  // --- Элемент: внутренний контейнер ---
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-md;
+    max-width: $container-max-width;
+    margin-inline: auto;
+    padding: $spacing-md;
+  }
+
+  // --- Элемент: логотип / бренд ---
+  &__brand {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+  }
+
+  // --- Элемент: список ссылок ---
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+  }
+
+  // --- Элемент: ссылка ---
+  &__link {
+    font-weight: $font-weight-medium;
+    color: $color-text;
+    padding: $spacing-xs 0;
+    border-bottom: 2px solid transparent;
+    transition: color $transition-base, border-color $transition-base;
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    &--active {
+      color: $color-primary;
+      border-bottom-color: $color-primary;
+    }
+  }
+
+  // --- Элемент: кнопка-гамбургер (скрыта на десктопе) ---
+  &__toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 20px;
+    padding: 0;
+    cursor: pointer;
+
+    span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background-color: $color-text;
+      border-radius: 2px;
+      transition: transform $transition-base, opacity $transition-base;
+    }
+  }
+
+  // ==========================================================
+  // АДАПТИВ: мобильные устройства — гамбургер-меню
+  // ==========================================================
+  @include respond-below($breakpoint-md) {
+    &__container {
+      flex-wrap: wrap;
+    }
+
+    &__toggle {
+      display: flex;
+    }
+
+    &__menu {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      width: 100%;
+      order: 3;
+
+      // Скрыто по умолчанию (сворачивается)
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height $transition-base;
+    }
+
+    &__link {
+      display: block;
+      width: 100%;
+      padding: $spacing-sm 0;
+      border-bottom: 1px solid $color-border;
+
+      &--active {
+        border-bottom-color: $color-border;
+      }
+    }
+
+    // Открытое состояние (класс добавляется через JS)
+    &--open {
+      .navbar__menu {
+        max-height: 320px;
+      }
+
+      // Анимация "крестика"
+      .navbar__toggle span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+      .navbar__toggle span:nth-child(2) { opacity: 0; }
+      .navbar__toggle span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+    }
+  }
+}

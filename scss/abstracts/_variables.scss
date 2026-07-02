@@ -1,0 +1,67 @@
+// ============================================================
+// ПЕРЕМЕННЫЕ — цвета, шрифты, размеры
+// ============================================================
+
+// --- Цвета ---
+$color-primary:        #4f46e5;
+$color-primary-hover:  #4338ca;
+$color-primary-active: #3730a3;
+
+$color-secondary:        #64748b;
+$color-secondary-hover:  #475569;
+$color-secondary-active: #334155;
+
+$color-success: #16a34a;
+$color-danger:  #dc2626;
+$color-warning: #d97706;
+
+$color-text:        #1e293b;
+$color-text-muted:  #64748b;
+$color-white:       #ffffff;
+$color-bg:          #f8fafc;
+$color-border:      #cbd5e1;
+$color-border-dark: #94a3b8;
+$color-disabled-bg: #e2e8f0;
+$color-disabled-text: #94a3b8;
+
+// --- Типографика ---
+$font-family-base: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+$font-size-sm:   0.875rem;  // 14px
+$font-size-base: 1rem;      // 16px
+$font-size-lg:   1.125rem;  // 18px
+$font-size-xl:   1.5rem;    // 24px
+$font-size-xxl:  2rem;      // 32px
+
+$font-weight-normal:   400;
+$font-weight-medium:   500;
+$font-weight-bold:     700;
+
+$line-height-base: 1.5;
+
+// --- Отступы / размеры ---
+$spacing-xs: 0.25rem;  // 4px
+$spacing-sm: 0.5rem;   // 8px
+$spacing-md: 1rem;     // 16px
+$spacing-lg: 1.5rem;   // 24px
+$spacing-xl: 2rem;     // 32px
+
+// --- Радиусы и тени ---
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.12);
+
+$focus-ring: 0 0 0 3px rgba(79, 70, 229, 0.35);
+
+// --- Контрольные точки (breakpoints) ---
+$breakpoint-sm: 480px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+
+// --- Контейнер ---
+$container-max-width: 1140px;
+$transition-base: 0.2s ease-in-out;

@@ -1,0 +1,33 @@
+// ============================================================
+// БАЗОВЫЕ СТИЛИ — типографика и общие правила документа
+// ============================================================
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  color: $color-text;
+  background-color: $color-bg;
+}
+
+h1, h2, h3, h4 {
+  font-weight: $font-weight-bold;
+  line-height: 1.25;
+  margin-bottom: $spacing-md;
+}
+
+h1 { font-size: $font-size-xxl; }
+h2 { font-size: $font-size-xl; }
+h3 { font-size: $font-size-lg; }
+
+p {
+  margin-bottom: $spacing-md;
+}
+
+code {
+  font-family: "Fira Code", Consolas, monospace;
+  font-size: $font-size-sm;
+  background-color: $color-disabled-bg;
+  padding: 2px 6px;
+  border-radius: $radius-sm;
+}

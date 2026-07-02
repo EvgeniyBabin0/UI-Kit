@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Kit — Документация</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/docs.css" />
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar" aria-label="Основная навигация">
+    <div class="navbar__container">
+      <a href="#top" class="navbar__brand">UI&nbsp;Kit</a>
+
+      <button class="navbar__toggle" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="navbar__menu">
+        <li><a href="#buttons"  class="navbar__link navbar__link--active">Кнопки</a></li>
+        <li><a href="#inputs"   class="navbar__link">Поля ввода</a></li>
+        <li><a href="#dropdown" class="navbar__link">Списки</a></li>
+        <li><a href="#choice"   class="navbar__link">Чекбоксы</a></li>
+        <li><a href="#cards"    class="navbar__link">Карточки</a></li>
+        <li><a href="#layout"   class="navbar__link">Сетки</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="doc-header container" id="top">
+    <h1>UI Kit — библиотека компонентов</h1>
+    <p class="doc-header__subtitle">
+      Адаптивные, переиспользуемые компоненты интерфейса, стилизованные
+      по методологии <strong>БЭМ</strong> с раскладкой на Flexbox и Grid.
+    </p>
+    <nav class="toc" aria-label="Оглавление">
+      <a href="#buttons">Button</a>
+      <a href="#inputs">Input</a>
+      <a href="#dropdown">Dropdown</a>
+      <a href="#choice">Checkbox / Radio</a>
+      <a href="#cards">Card</a>
+      <a href="#navbar">Navbar</a>
+      <a href="#layout">Grid & Flexbox</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. BUTTONS ==================== -->
+    <section class="doc-section" id="buttons">
+      <h2 class="doc-section__title"><span>1</span> Button — кнопки</h2>
+      <p class="doc-section__desc">
+        Варианты: <code>--primary</code>, <code>--secondary</code>, состояние
+        <code>--disabled</code>. Размеры: <code>--small</code>, <code>--medium</code>,
+        <code>--large</code>. Состояния hover / active / focus реализованы через псевдоклассы.
+      </p>
+
+      <div class="demo">
+        <div class="demo__row">
+          <span class="demo__label">Варианты</span>
+          <button class="btn btn--primary btn--medium">Primary</button>
+          <button class="btn btn--secondary btn--medium">Secondary</button>
+          <button class="btn btn--primary btn--medium" disabled>Disabled</button>
+        </div>
+
+        <div class="demo__row">
+          <span class="demo__label">Размеры</span>
+          <button class="btn btn--primary btn--small">Small</button>
+          <button class="btn btn--primary btn--medium">Medium</button>
+          <button class="btn btn--primary btn--large">Large</button>
+        </div>
+
+        <div class="demo__row">
+          <span class="demo__label">С иконкой</span>
+          <button class="btn btn--primary btn--medium">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            Найти
+          </button>
+        </div>
+      </div>
+
+      <code class="code">&lt;button class="btn btn--primary btn--medium"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn--secondary btn--small"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn--primary" disabled&gt;Disabled&lt;/button&gt;</code>
+    </section>
+
+    <!-- ==================== 2. INPUTS ==================== -->
+    <section class="doc-section" id="inputs">
+      <h2 class="doc-section__title"><span>2</span> Input — поля ввода</h2>
+      <p class="doc-section__desc">
+        Состояния: обычное, фокус, ошибка (<code>--error</code> с сообщением).
+        Поддерживается иконка внутри поля через элемент <code>.field__icon</code>.
+      </p>
+
+      <div class="demo">
+        <div class="demo__row demo__row--stacked" style="max-width:360px; flex-direction:column; align-items:stretch;">
+
+          <div class="field">
+            <label class="field__label" for="i1">Обычное поле</label>
+            <div class="field__wrapper">
+              <input class="field__control" id="i1" type="text" placeholder="Введите имя" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="i2">Поиск (с иконкой)</label>
+            <div class="field__wrapper">
+              <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input class="field__control" id="i2" type="search" placeholder="Поиск..." />
+            </div>
+          </div>
+
+          <div class="field field--error">
+            <label class="field__label" for="i3">E-mail (ошибка)</label>
+            <div class="field__wrapper">
+              <input class="field__control" id="i3" type="email" value="wrong-email" />
+            </div>
+            <span class="field__message">Введите корректный e-mail адрес</span>
+          </div>
+
+        </div>
+      </div>
+
+      <code class="code">&lt;div class="field field--error"&gt;
+  &lt;label class="field__label"&gt;E-mail&lt;/label&gt;
+  &lt;div class="field__wrapper"&gt;
+    &lt;input class="field__control" type="email" /&gt;
+  &lt;/div&gt;
+  &lt;span class="field__message"&gt;Введите корректный e-mail&lt;/span&gt;
+&lt;/div&gt;</code>
+    </section>
+
+    <!-- ==================== 3. DROPDOWN ==================== -->
+    <section class="doc-section" id="dropdown">
+      <h2 class="doc-section__title"><span>3</span> Dropdown — выпадающий список</h2>
+      <p class="doc-section__desc">
+        Кастомный список с триггером и меню. Открытие/выбор — через
+        <code>js/main.js</code> (класс <code>.dropdown--open</code>).
+      </p>
+
+      <div class="demo">
+        <div class="dropdown">
+          <button class="dropdown__toggle" type="button" aria-haspopup="true">
+            <span class="dropdown__label">Выберите город</span>
+            <svg class="dropdown__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+          <div class="dropdown__menu" role="menu">
+            <button class="dropdown__item" role="menuitem">Москва</button>
+            <button class="dropdown__item dropdown__item--active" role="menuitem">Санкт-Петербург</button>
+            <button class="dropdown__item" role="menuitem">Казань</button>
+            <button class="dropdown__item" role="menuitem">Новосибирск</button>
+          </div>
+        </div>
+      </div>
+
+      <code class="code">&lt;div class="dropdown"&gt;
+  &lt;button class="dropdown__toggle"&gt;
+    &lt;span class="dropdown__label"&gt;Выберите город&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="dropdown__menu"&gt;
+    &lt;button class="dropdown__item"&gt;Москва&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code>
+    </section>
+
+    <!-- ==================== 4. CHECKBOX / RADIO ==================== -->
+    <section class="doc-section" id="choice">
+      <h2 class="doc-section__title"><span>4</span> Checkbox &amp; Radio</h2>
+      <p class="doc-section__desc">
+        Кастомные чекбоксы (<code>--checkbox</code>) и радиокнопки (<code>--radio</code>)
+        на базе нативных input'ов — доступны с клавиатуры.
+      </p>
+
+      <div class="demo">
+        <div class="demo__row">
+          <span class="demo__label">Чекбоксы</span>
+          <label class="choice choice--checkbox">
+            <input class="choice__input" type="checkbox" checked />
+            <span class="choice__box"></span>
+            <span class="choice__label">Согласен с условиями</span>
+          </label>
+          <label class="choice choice--checkbox">
+            <input class="choice__input" type="checkbox" />
+            <span class="choice__box"></span>
+            <span class="choice__label">Подписка на рассылку</span>
+          </label>
+          <label class="choice choice--checkbox">
+            <input class="choice__input" type="checkbox" disabled />
+            <span class="choice__box"></span>
+            <span class="choice__label">Недоступно</span>
+          </label>
+        </div>
+
+        <div class="demo__row">
+          <span class="demo__label">Радиокнопки</span>
+          <label class="choice choice--radio">
+            <input class="choice__input" type="radio" name="plan" checked />
+            <span class="choice__box"></span>
+            <span class="choice__label">Базовый</span>
+          </label>
+          <label class="choice choice--radio">
+            <input class="choice__input" type="radio" name="plan" />
+            <span class="choice__box"></span>
+            <span class="choice__label">Профи</span>
+          </label>
+        </div>
+      </div>
+
+      <code class="code">&lt;label class="choice choice--checkbox"&gt;
+  &lt;input class="choice__input" type="checkbox" /&gt;
+  &lt;span class="choice__box"&gt;&lt;/span&gt;
+  &lt;span class="choice__label"&gt;Текст&lt;/span&gt;
+&lt;/label&gt;</code>
+    </section>
+
+    <!-- ==================== 5. CARDS ==================== -->
+    <section class="doc-section" id="cards">
+      <h2 class="doc-section__title"><span>5</span> Card — карточки</h2>
+      <p class="doc-section__desc">
+        Заголовок, изображение и текст. Модификаторы: <code>--no-image</code>,
+        размеры <code>--small</code> / <code>--medium</code> / <code>--large</code>.
+        Ниже — Grid-галерея (Задача 5).
+      </p>
+
+      <div class="demo demo--muted">
+        <div class="grid grid--3">
+
+          <article class="card card--medium">
+            <img class="card__image"
+                 src="https://picsum.photos/seed/uikit1/400/240" alt="Пример" />
+            <div class="card__body">
+              <h3 class="card__title">Карточка с изображением</h3>
+              <p class="card__text">Средний размер, картинка + заголовок + текст.</p>
+            </div>
+            <div class="card__footer">
+              <button class="btn btn--primary btn--small">Подробнее</button>
+            </div>
+          </article>
+
+          <article class="card card--medium card--no-image">
+            <div class="card__body">
+              <h3 class="card__title">Без изображения</h3>
+              <p class="card__text">Модификатор <code>--no-image</code> скрывает картинку.</p>
+            </div>
+            <div class="card__footer">
+              <button class="btn btn--secondary btn--small">Открыть</button>
+            </div>
+          </article>
+
+          <article class="card card--small">
+            <img class="card__image"
+                 src="https://picsum.photos/seed/uikit2/400/240" alt="Пример" />
+            <div class="card__body">
+              <h3 class="card__title">Small</h3>
+              <p class="card__text">Компактная карточка.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <code class="code">&lt;article class="card card--medium"&gt;
+  &lt;img class="card__image" src="..." alt="" /&gt;
+  &lt;div class="card__body"&gt;
+    &lt;h3 class="card__title"&gt;Заголовок&lt;/h3&gt;
+    &lt;p class="card__text"&gt;Текст карточки&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code>
+    </section>
+
+    <!-- ==================== 6. NAVBAR ==================== -->
+    <section class="doc-section" id="navbar">
+      <h2 class="doc-section__title"><span>6</span> Navbar — навигация</h2>
+      <p class="doc-section__desc">
+        Меню вверху страницы адаптивно: на десктопе — горизонтальное,
+        на экранах уже 768px превращается в гамбургер-меню.
+        Уменьшите окно браузера, чтобы увидеть переключение.
+      </p>
+
+      <code class="code">&lt;nav class="navbar"&gt;
+  &lt;div class="navbar__container"&gt;
+    &lt;a class="navbar__brand"&gt;Бренд&lt;/a&gt;
+    &lt;button class="navbar__toggle"&gt;&lt;span&gt;&lt;/span&gt;...&lt;/button&gt;
+    &lt;ul class="navbar__menu"&gt;
+      &lt;li&gt;&lt;a class="navbar__link"&gt;Ссылка&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code>
+    </section>
+
+    <!-- ==================== 7. LAYOUT ==================== -->
+    <section class="doc-section" id="layout">
+      <h2 class="doc-section__title"><span>7</span> Layout — Flexbox &amp; Grid</h2>
+      <p class="doc-section__desc">
+        <code>.container</code> центрирует контент; <code>.container--center</code>
+        выравнивает по центру через Flexbox. <code>.grid</code> строит адаптивную
+        сетку (авто-колонки или фиксированные <code>--2 / --3 / --4</code>).
+      </p>
+
+      <div class="demo demo--muted">
+        <div class="grid grid--4">
+          <div class="card card--small card--no-image"><div class="card__body"><h3 class="card__title">1</h3></div></div>
+          <div class="card card--small card--no-image"><div class="card__body"><h3 class="card__title">2</h3></div></div>
+          <div class="card card--small card--no-image"><div class="card__body"><h3 class="card__title">3</h3></div></div>
+          <div class="card card--small card--no-image"><div class="card__body"><h3 class="card__title">4</h3></div></div>
+        </div>
+      </div>
+
+      <code class="code">&lt;div class="grid grid--3"&gt; ...карточки... &lt;/div&gt;
+&lt;div class="container container--center"&gt; ...контент по центру... &lt;/div&gt;</code>
+    </section>
+
+  </main>
+
+  <footer class="doc-footer">
+    UI Kit · HTML + SCSS · методология БЭМ · адаптивная вёрстка
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

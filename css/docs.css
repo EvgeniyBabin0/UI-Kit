@@ -1,0 +1,113 @@
+/* ============================================================
+   DOCS — стили только для страницы-документации.
+   Не входят в UI Kit; оформляют разметку примеров.
+   ============================================================ */
+
+.doc-header {
+  padding: 3rem 0;
+  text-align: center;
+}
+.doc-header__subtitle {
+  color: #64748b;
+  font-size: 1.125rem;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.doc-section {
+  padding: 2.5rem 0;
+  border-top: 1px solid #e2e8f0;
+}
+.doc-section__title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.doc-section__title span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1rem;
+  color: #fff;
+  background-color: #4f46e5;
+  border-radius: 50%;
+}
+.doc-section__desc {
+  color: #64748b;
+  max-width: 720px;
+}
+
+/* Демонстрационная площадка */
+.demo {
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1rem;
+}
+.demo--muted {
+  background-color: #f1f5f9;
+}
+.demo__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.demo__row:last-child { margin-bottom: 0; }
+.demo__label {
+  width: 100%;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+/* Блок кода */
+.code {
+  display: block;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  font-family: "Fira Code", Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+}
+.code + .code { margin-top: 0.5rem; }
+
+.doc-footer {
+  padding: 2rem 0 3rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Оглавление */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.toc a {
+  font-size: 0.875rem;
+  color: #4f46e5;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
+}
+.toc a:hover {
+  background-color: #4f46e5;
+  color: #fff;
+}

@@ -1,0 +1,98 @@
+// ============================================================
+// DROPDOWN — выпадающий список (БЭМ: .dropdown, .dropdown__menu)
+// ============================================================
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+
+  // --- Элемент: кнопка-триггер ---
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-sm;
+    min-width: 200px;
+
+    font-size: $font-size-base;
+    color: $color-text;
+    background-color: $color-white;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    cursor: pointer;
+    transition: border-color $transition-base, box-shadow $transition-base;
+
+    &:hover  { border-color: $color-border-dark; }
+    &:focus-visible {
+      border-color: $color-primary;
+      @include focus-ring;
+    }
+  }
+
+  // --- Элемент: стрелка ---
+  &__arrow {
+    transition: transform $transition-base;
+  }
+
+  // --- Элемент: меню ---
+  &__menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 20;
+    min-width: 100%;
+
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    box-shadow: $shadow-md;
+    padding: $spacing-xs;
+
+    // Скрыто по умолчанию
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity $transition-base, transform $transition-base, visibility $transition-base;
+  }
+
+  // --- Элемент: пункт списка ---
+  &__item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-size: $font-size-base;
+    color: $color-text;
+    padding: 0.55rem 0.75rem;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    transition: background-color $transition-base;
+
+    &:hover,
+    &:focus-visible {
+      background-color: $color-bg;
+      outline: none;
+    }
+
+    &--active {
+      color: $color-primary;
+      font-weight: $font-weight-medium;
+      background-color: rgba(79, 70, 229, 0.08);
+    }
+  }
+
+  // ==========================================================
+  // МОДИФИКАТОР СОСТОЯНИЯ: открыт
+  // ==========================================================
+  &--open {
+    .dropdown__menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown__arrow {
+      transform: rotate(180deg);
+    }
+  }
+}

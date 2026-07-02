@@ -1,0 +1,102 @@
+// ============================================================
+// INPUT — поле ввода (БЭМ: .field, .field__control, ...)
+// ============================================================
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  width: 100%;
+
+  // --- Элемент: подпись поля ---
+  &__label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text;
+  }
+
+  // --- Элемент: обёртка control + icon ---
+  &__wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  // --- Элемент: иконка внутри поля ---
+  &__icon {
+    position: absolute;
+    left: $spacing-md;
+    display: inline-flex;
+    width: 1.15em;
+    height: 1.15em;
+    color: $color-text-muted;
+    pointer-events: none;
+  }
+
+  // --- Элемент: само поле ввода ---
+  &__control {
+    width: 100%;
+    font-size: $font-size-base;
+    color: $color-text;
+    background-color: $color-white;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    transition: border-color $transition-base, box-shadow $transition-base;
+
+    &::placeholder {
+      color: $color-disabled-text;
+    }
+
+    // Состояние: фокус — Focus
+    &:focus {
+      border-color: $color-primary;
+      @include focus-ring;
+    }
+
+    &:disabled {
+      background-color: $color-disabled-bg;
+      color: $color-disabled-text;
+      cursor: not-allowed;
+    }
+  }
+
+  // Если есть иконка — добавляем отступ слева для текста
+  &__wrapper .field__icon + .field__control {
+    padding-left: 2.6rem;
+  }
+
+  // --- Элемент: сообщение об ошибке ---
+  &__message {
+    font-size: $font-size-sm;
+    color: $color-danger;
+    min-height: 1em;
+  }
+
+  // ==========================================================
+  // МОДИФИКАТОР СОСТОЯНИЯ: ошибка — Error
+  // ==========================================================
+  &--error {
+    .field__control {
+      border-color: $color-danger;
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25);
+      }
+    }
+
+    .field__label {
+      color: $color-danger;
+    }
+  }
+
+  // Модификатор состояния: успех
+  &--success {
+    .field__control {
+      border-color: $color-success;
+    }
+    .field__message {
+      color: $color-success;
+    }
+  }
+}

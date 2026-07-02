@@ -1,0 +1,98 @@
+// ============================================================
+// BUTTON — кнопки (БЭМ: .btn, .btn--modifier)
+// ============================================================
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+
+  font-family: inherit;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+
+  padding: 0.625rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: $radius-md;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color $transition-base,
+              border-color $transition-base,
+              box-shadow $transition-base,
+              transform $transition-base;
+
+  // --- Элемент: иконка внутри кнопки ---
+  &__icon {
+    display: inline-flex;
+    width: 1em;
+    height: 1em;
+  }
+
+  // ==========================================================
+  // МОДИФИКАТОРЫ ВАРИАНТОВ
+  // ==========================================================
+
+  // Основная — Primary
+  &--primary {
+    color: $color-white;
+    background-color: $color-primary;
+    border-color: $color-primary;
+
+    &:hover  { background-color: $color-primary-hover;  border-color: $color-primary-hover; }
+    &:active { background-color: $color-primary-active; border-color: $color-primary-active; transform: translateY(1px); }
+    &:focus-visible { @include focus-ring; }
+  }
+
+  // Второстепенная — Secondary (контурная)
+  &--secondary {
+    color: $color-primary;
+    background-color: $color-white;
+    border-color: $color-border;
+
+    &:hover  { background-color: $color-bg; border-color: $color-border-dark; }
+    &:active { background-color: $color-disabled-bg; transform: translateY(1px); }
+    &:focus-visible { @include focus-ring; }
+  }
+
+  // ==========================================================
+  // МОДИФИКАТОРЫ РАЗМЕРОВ
+  // ==========================================================
+  &--small {
+    font-size: $font-size-sm;
+    padding: 0.4rem 0.85rem;
+  }
+
+  &--medium {
+    font-size: $font-size-base;
+    padding: 0.625rem 1.25rem;
+  }
+
+  &--large {
+    font-size: $font-size-lg;
+    padding: 0.85rem 1.75rem;
+  }
+
+  // Во всю ширину контейнера
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+
+  // ==========================================================
+  // СОСТОЯНИЕ: неактивная — Disabled
+  // ==========================================================
+  &:disabled,
+  &--disabled {
+    color: $color-disabled-text;
+    background-color: $color-disabled-bg;
+    border-color: $color-disabled-bg;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+    transform: none;
+  }
+}

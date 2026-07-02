@@ -1,0 +1,36 @@
+// ============================================================
+// GRID — сетка для галерей и списков карточек
+// ============================================================
+
+.grid {
+  display: grid;
+  gap: $spacing-lg;
+
+  // Автоадаптивная сетка: колонки подстраиваются под ширину
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+
+  // Фиксированное число колонок
+  &--2 { grid-template-columns: repeat(2, 1fr); }
+  &--3 { grid-template-columns: repeat(3, 1fr); }
+  &--4 { grid-template-columns: repeat(4, 1fr); }
+
+  // На планшетах — не более 2 колонок
+  @include respond-below($breakpoint-md) {
+    &--2,
+    &--3,
+    &--4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  // На мобильных — одна колонка
+  @include respond-below($breakpoint-sm) {
+    grid-template-columns: 1fr;
+
+    &--2,
+    &--3,
+    &--4 {
+      grid-template-columns: 1fr;
+    }
+  }
+}

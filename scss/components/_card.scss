@@ -1,0 +1,82 @@
+// ============================================================
+// CARD — карточка (БЭМ: .card, .card__image, .card__title ...)
+// ============================================================
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+  transition: box-shadow $transition-base, transform $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+
+  // --- Элемент: изображение ---
+  &__image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  // --- Элемент: тело карточки ---
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    padding: $spacing-lg;
+  }
+
+  // --- Элемент: заголовок ---
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    margin: 0;
+  }
+
+  // --- Элемент: текст ---
+  &__text {
+    color: $color-text-muted;
+    font-size: $font-size-base;
+    margin: 0;
+  }
+
+  // --- Элемент: подвал (кнопки/действия) ---
+  &__footer {
+    display: flex;
+    gap: $spacing-sm;
+    padding: 0 $spacing-lg $spacing-lg;
+    margin-top: auto;
+  }
+
+  // ==========================================================
+  // МОДИФИКАТОР: без изображения
+  // ==========================================================
+  &--no-image {
+    .card__image { display: none; }
+  }
+
+  // ==========================================================
+  // МОДИФИКАТОРЫ РАЗМЕРОВ
+  // ==========================================================
+  &--small {
+    .card__image { height: 130px; }
+    .card__body  { padding: $spacing-md; }
+    .card__title { font-size: $font-size-base; }
+  }
+
+  &--medium {
+    .card__image { height: 180px; }
+  }
+
+  &--large {
+    .card__image { height: 240px; }
+    .card__body  { padding: $spacing-xl; }
+    .card__title { font-size: $font-size-xl; }
+  }
+}
